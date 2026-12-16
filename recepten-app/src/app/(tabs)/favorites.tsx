@@ -1,7 +1,6 @@
 // src/app/(tabs)/favorites.tsx
-// Favorieten scherm: toont enkel de recepten waarvan het ID in de FavoritesContext staat.
 
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useState, useCallback } from 'react';
 import { StyleSheet, View, FlatList, ActivityIndicator } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { getRecipes } from '../../services/supabase';
@@ -11,18 +10,25 @@ import RecipeCard from '../../components/RecipeCard';
 import EmptyState from '../../components/EmptyState';
 import { Colors } from '../../constants/theme';
 
+// Favorietenscherm: toont enkel de recepten waarvan het ID in FavoritesContext staat.
 export default function FavoritesScreen() {
+  // Alle opgehaalde recepten uit Supabase.
   const [recipes, setRecipes] = useState<Recipe[]>([]);
+  // Laadstatus tijdens het ophalen van de recepten.
   const [loading, setLoading] = useState(true);
+
+  // Haalt de favorietenlijst en hulp-functies op uit de Context.
   const { favorites, isFavorite, toggleFavorite } = useFavorites();
   const router = useRouter();
 
+  // Vernieuwt de receptenlijst telkens wanneer de gebruiker naar het Favorieten-tabblad gaat.
   useFocusEffect(
     useCallback(() => {
       fetchRecipes();
     }, [])
   );
 
+  // Haalt de recepten op uit Supabase zodat nieuw toegevoegde of bewerkte recepten up-to-date zijn.
   const fetchRecipes = async () => {
     try {
       setLoading(true);
@@ -35,7 +41,7 @@ export default function FavoritesScreen() {
     }
   };
 
-  // Filter recepten zodat enkel favorieten overblijven
+  // Houdt enkel de recepten over waarvan het ID lokaal als favoriet is opgeslagen.
   const favoriteRecipes = recipes.filter(recipe => favorites.includes(recipe.id));
 
   if (loading) {
@@ -55,7 +61,7 @@ export default function FavoritesScreen() {
           <RecipeCard
             recipe={item}
             isFavorite={isFavorite(item.id)}
-            onPress={() => router.push(`../recipe/${item.id}`)}
+            onPress={() => router.push(`/recipe/${item.id}`)}
             onToggleFavorite={() => toggleFavorite(item.id)}
           />
         )}

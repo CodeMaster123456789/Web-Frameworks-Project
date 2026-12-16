@@ -1,15 +1,16 @@
 // src/components/SearchBar.tsx
-// Zoekbalk component met vergrootglas icoon.
 
 import React from 'react';
-import { StyleSheet, TextInput, View,Text } from 'react-native';
+import { StyleSheet, TextInput, View, Text } from 'react-native';
 import { Colors } from '../constants/theme';
 
+// Props voor child-parent communicatie: de parent beheert de zoekterm en krijgt wijzigingen terug.
 interface SearchBarProps {
-  value: string;
-  onChangeText: (text: string) => void;
+  value: string;                        // Huidige zoektekst vanuit de parent
+  onChangeText: (text: string) => void; // Callback die elke letterwijziging doorgeeft aan de parent
 }
 
+// Controlled zoekbalk-component voor het startscherm.
 export default function SearchBar({ value, onChangeText }: SearchBarProps) {
   return (
     <View style={styles.container}>

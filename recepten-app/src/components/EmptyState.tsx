@@ -1,15 +1,16 @@
 // src/components/EmptyState.tsx
-// Toont een nette melding wanneer een lijst leeg is.
 
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Colors } from '../constants/theme';
 
+// Props die het bovenliggende scherm meegeeft om een lege lijst duidelijk uit te leggen.
 interface EmptyStateProps {
-  message: string;
-  subMessage?: string;
+  message: string;     // Hoofdboodschap (bijv. "Geen recepten gevonden.")
+  subMessage?: string; // Optionele extra uitleg onder de hoofdboodschap
 }
 
+// Herbruikbare component die getoond wordt wanneer een FlatList geen items bevat.
 export default function EmptyState({ message, subMessage }: EmptyStateProps) {
   return (
     <View style={styles.container}>

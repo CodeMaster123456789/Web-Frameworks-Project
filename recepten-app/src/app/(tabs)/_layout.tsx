@@ -1,11 +1,16 @@
 // src/app/(tabs)/_layout.tsx
-// Onderste tabbladen navigatie (Home, Favorieten, Nieuw).
 
 import { Tabs } from 'expo-router';
 import { Colors } from '../../constants/theme';
-import { Text } from 'react-native';
+import { Platform, Text } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+// Configureert de onderste tabbalk met de drie hoofdschermen: Home, Favorieten en Nieuw.
 export default function TabLayout() {
+  // Leest de veilige schermranden uit zodat de tabbalk op Android niet over de systeemknoppen valt.
+  const insets = useSafeAreaInsets();
+  const bottomMargin = Platform.OS === 'android' ? Math.max(insets.bottom, 24) : 0;
+
   return (
     <Tabs
       screenOptions={{
@@ -14,7 +19,12 @@ export default function TabLayout() {
         headerTitleStyle: { fontWeight: 'bold', fontSize: 20 },
         tabBarActiveTintColor: Colors.primary,
         tabBarInactiveTintColor: Colors.textSecondary,
-        tabBarStyle: { height: 60, paddingBottom: 8, paddingTop: 6 },
+        tabBarStyle: {
+          height: 60,
+          paddingBottom: 8,
+          paddingTop: 6,
+          marginBottom: bottomMargin,
+        },
       }}
     >
       <Tabs.Screen
